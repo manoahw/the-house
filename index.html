@@ -6114,7 +6114,7 @@ function gias(a){const back=a.querySelector('a.back');const bg=room(a,'desk');a.
   cols.append(c1,c2);kids.push(cols);
   const links=el('div','p11-links');const o=el('a',null,'Open Give It a Sec ↗');o.href=URL_;o.target='_blank';o.rel='noopener';const st=el('button',null,'Back to the house');st.onclick=()=>go('home');links.append(o,st);kids.push(links);
   a.replaceChildren(...kids.filter(Boolean))}
-function gsDoor(){if((typeof current!=='undefined'?current:'')!=='household')return;const host=document.querySelector('#stage article.detail, #stage .household-page, #stage article');if(!host||host.querySelector('.gs-door'))return;const d=el('button','gs-door','Something I built for their generation: Give It a Sec →');d.onclick=()=>go('giveitasec');host.appendChild(d)}
+function gsDoor(){return;if((typeof current!=='undefined'?current:'')!=='household')return;const host=document.querySelector('#stage article.detail, #stage .household-page, #stage article');if(!host||host.querySelector('.gs-door'))return;const d=el('button','gs-door','Something I built for their generation: Give It a Sec →');d.onclick=()=>go('giveitasec');host.appendChild(d)}
 
 /* ---------- RUNBIRD ModelIntel: the model as a wiring diagram ---------- */
 function modelintel(a){const back=a.querySelector('a.back');const bg=room(a,'desk');const S={step:0};const I=D.mi||[];
@@ -6464,6 +6464,13 @@ function flPages(){const D=window.__P11||{};const c=typeof current!=='undefined'
     secs.length>1?secs[1].parentNode.insertBefore(s,secs[1]):a.appendChild(s)}
   else{const old=a.querySelector('figure');if(!old)return;const f=fig(D.fl.laundry,'The finished laundry room: blue cabinets, a butcher-block counter that steps down over the washer and dryer, a sink and tiled backsplash','The finished room.');f.className=(old.className||'p10-fig')+' p11-fl';const oi=old.querySelector('img');if(oi&&oi.className)f.querySelector('img').className=oi.className;old.parentNode.insertBefore(f,old);old.remove()}}
 setInterval(flPages,450);
+
+/* rev 57: three monitors, three different things. Boxcar 63 lives in the dossier only. */
+const MON={'monitor-intelligence':'Give It a Sec','monitor-analytics':'Client work','monitor-systems':'RUNBIRD'};
+function monitors(){if((typeof current!=='undefined'?current:'')!=='study')return;try{c03Cases.analytics.label='Client work';c03Cases.systems.label='RUNBIRD'}catch(e){}
+  document.querySelectorAll('#stage [data-go^="monitor-"]').forEach(e=>{const l=MON[e.dataset.go];if(!l||e.dataset.p11mon)return;e.dataset.p11mon='1';e.setAttribute('aria-label',l+' monitor');const t=e.querySelector&&e.querySelector('title');if(t)t.textContent=l;if(!e.closest('svg')&&!e.children.length)e.textContent=l})}
+setInterval(monitors,350);
+['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#stage [data-go="monitor-intelligence"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();go('giveitasec')},true));
 </script>
 <script>/* Counting how the house is used. Runs only on the published site. No cookies, nothing stored on the device, no session recording, no autocapture. */
 (()=>{const KEY='phc_yPcMphzkCTPj6pQfitNanqCCmKUwa8FnqjrVphLy8W9L',HOST='https://us.i.posthog.com';
