@@ -6193,7 +6193,7 @@ function contents(a){const back=a.querySelector('a.back');const bg=room(a,'desk'
    ['Writing',[['book','The Missing Box']]],
    ['Music and making',[['music','The music room'],['guitar','The Warmoth'],['wiring','Inside the guitar'],['rig','The rig'],['casino','The Epiphone Casino'],['gibson','The Gibson L6-S'],['listen','Lenny Alone'],['records','The records'],['ring','Twin Moons'],['shear','Manoah Shear Co.']]],
    ['The study',[['study','The study'],['brookfield','How many people are in the building?'],['walgreens','What are people saying?'],['modelintel','What’s wrong with this report?'],['runbird','One job, start to finish'],['aviation','When Boxcar 63 came back'],['resume','The résumé']]],
-   ['Kitchen and building',[['kitchen','The kitchen'],['homes','Building with Mandie'],['island','Opening up the kitchen'],['laundry','The waterfall counter'],['deck','Building outdoors'],['backyard','The backyard'],['ws-open','The workshop'],['smoker','The smoker']]]];
+   ['Kitchen and building',[['kitchen','The kitchen'],['homes','Building with Mandie'],['island','Opening up the kitchen'],['laundry','The waterfall counter'],['deck','Building outdoors'],['backyard','The backyard'],['ws-open','The guest house'],['smoker','The smoker']]]];
   const known=k=>{if(k==='ws-open')return !!window.houseWorkshop;try{return !!(R[k]||titles[k])}catch(e){return true}};
   const wrap=el('div','idx');G.forEach(([g,items])=>{const sec=el('section');sec.appendChild(el('h2',null,g));const ul=el('ul');items.filter(([r])=>known(r)).forEach(([r,t])=>{const li=el('li');const b=el('button',null,t);b.onclick=()=>{if(r==='ws-open'){go('backyard');setTimeout(()=>window.houseWorkshop&&window.houseWorkshop.open(),500)}else go(r)};li.appendChild(b);ul.appendChild(li)});sec.appendChild(ul);wrap.appendChild(sec)});
   a.replaceChildren(...[bg,back,el('h1','p11-h','Everything in the house'),el('p','gs-lede','You can wander the rooms, or go straight to a thing.'),wrap].filter(Boolean))}
@@ -6295,7 +6295,7 @@ function dakotaMusic(){if((typeof current!=='undefined'?current:'')!=='music'||!
 function cull(){document.querySelectorAll('#stage .r10-sleeve[data-track="6"]').forEach(n=>n.remove());const s=document.getElementById('media-track');if(s){const o=s.querySelector('option[value="6"]');if(o)o.hidden=true,o.disabled=true;if(s.value==='6'){s.value='7';s.dispatchEvent(new Event('change',{bubbles:true}))}}}
 setInterval(cull,700);
 /* workshop: things on the bench and floor open the building stories */
-function wsMarks(){const svg=document.querySelector('#ws svg');if(!svg||svg.querySelector('.p11-wsm'))return;const NS='http://www.w3.org/2000/svg';
+function wsMarks(){return;const svg=document.querySelector('#ws svg');if(!svg||svg.querySelector('.p11-wsm'))return;const NS='http://www.w3.org/2000/svg';
   [[355,560,null,'The notebook: the guest house'],[547,528,'laundry','The butcher block: two heights, one counter'],[268,628,'island','The stone sample: the nine-foot island'],[1229,690,'homes','The marble tile and trowel: Nonno and the floor','.p11-nonno'],[1453,822,'deck','The pavers: the patio and the fire pit'],[693,672,'homes','The flooring samples: the Arizona house','.p11-az']].forEach(([x,y,to,lab,sel])=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','p11-wsm');
     g.innerHTML=`<circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="11" fill="rgba(20,14,8,.55)" stroke="#f3e6c8" stroke-width="1.6"/><path d="M${x-5} ${y}H${x+5}M${x} ${y-5}V${y+5}" stroke="#f3e6c8" stroke-width="1.6"/><title>${lab}</title>`;
     if(to){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',lab);g.style.cursor='pointer';const f=e=>{e.stopPropagation();window.houseWorkshop.close();go(to);window.__p11ws=to;window.__p11wsT=Date.now();[300,900].forEach(ms=>setTimeout(wsBack,ms));if(sel){let k=0;const iv=setInterval(()=>{const n=document.querySelector('#stage '+sel);if(n){clearInterval(iv);setTimeout(()=>{try{(n.closest('.p10-sec')||n).scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},250)}else if(++k>25)clearInterval(iv)},150)}};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e)}})}else g.style.pointerEvents='none';
@@ -6332,13 +6332,13 @@ setInterval(artDoor,700);window.addEventListener('keydown',e=>{const o=document.
 function nonnoLead(){if((typeof current!=='undefined'?current:'')!=='homes'||!D.nonnoArt)return;const a=document.querySelector('#stage>article');if(!a||a.querySelector('.p11-nonno'))return;const s=[...a.querySelectorAll('.p10-sec')].find(x=>/Nonno/i.test((x.querySelector('h2')||{}).textContent||''));if(!s)return;const g=s.querySelector('.p10-grid');if(!g)return;
   const sib=g.querySelector('figure');const f=document.createElement('figure');f.className=(sib?sib.className:'p10-fig')+' p11-nonno';const i=document.createElement('img');const si=sib&&sib.querySelector('img');if(si)i.className=si.className;i.src=D.nonnoArt;i.alt='Painting: Nonno and Manoah on their knees setting white marble tile, a bucket of mortar between them';const c=document.createElement('figcaption');c.textContent='Nonno and me, setting the floor.';f.append(i,c);g.insertBefore(f,g.firstChild);g.classList.add('p11-nonno-pair');if(sib)sib.classList.add('p11-snap')}
 setInterval(nonnoLead,700);
-function garageLinks(){const go2=()=>{try{go('backyard')}catch(e){}setTimeout(()=>{try{window.houseWorkshop.open()}catch(e){}},450)};
+function garageLinks(){return;const go2=()=>{try{go('backyard')}catch(e){}setTimeout(()=>{try{window.houseWorkshop.open()}catch(e){}},450)};
   document.querySelectorAll('select').forEach(s=>{const o=[...s.options];if(!o.some(x=>x.value==='backyard')||o.some(x=>x.value==='p11-garage'))return;const n=document.createElement('option');n.value='p11-garage';n.textContent='The garage';const by=o.find(x=>x.value==='backyard');by.parentNode.insertBefore(n,by.nextSibling);
     if(!s.dataset.p11g){s.dataset.p11g='1';s.addEventListener('change',e=>{if(s.value==='p11-garage'){e.stopImmediatePropagation();e.preventDefault();s.value='backyard';go2()}},true)}});
   if((typeof current!=='undefined'?current:'')==='backyard'){const d=document.querySelector('#stage .r113-doors');if(d&&!d.querySelector('.p11-gdoor')){const b=document.createElement('button');b.type='button';b.className='p11-gdoor';b.textContent='Garage';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{window.houseWorkshop.open()}catch(x){}});d.appendChild(b)}}}
 setInterval(garageLinks,800);
 /* ---------- phone room screen, the line at the door, first-visit markers ---------- */
-const FIRST={home:['tv','p11-artwall'],study:['aviation']};
+const FIRST={home:['tv','record'],study:['aviation']};
 function seen(){try{return JSON.parse(localStorage.getItem('p11seen')||'[]')}catch(e){return window.__p11seen||[]}}
 function markSeen(k){const s=seen();if(s.indexOf(k)<0){s.push(k);window.__p11seen=s;try{localStorage.setItem('p11seen',JSON.stringify(s))}catch(e){}}document.querySelectorAll('#stage .p11-pulse[data-k="'+k+'"]').forEach(n=>n.remove())}
 function doorAndPhone(){const c=typeof current!=='undefined'?current:'';const sec=document.querySelector('#stage>section');if(!sec)return;
@@ -6405,6 +6405,17 @@ let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,30)}).observe(d
 })();
 /* a plain note about counting */
 setInterval(()=>{if((typeof current!=='undefined'?current:'')!=='contact')return;const a=document.querySelector('#stage>article');if(!a||a.querySelector('.p11-count'))return;const p=document.createElement('p');p.className='p11-count';p.textContent='This site counts which rooms and objects get opened, so I can see how the house is used. No cookies, no screen recording, nothing stored on your device to follow you.';a.appendChild(p)},700);
+
+/* rev 55: one object, one story. Remove second doors to the same page. */
+const DROP={home:{all:['p11-artwall','onyx']},household:{all:['onyx']},kitchen:{all:['c04-drawer']},music:{all:['c04-workbench','p09-pair'],svg:['records','tv']}};
+function dedupe(){const c=typeof current!=='undefined'?current:'';const st=document.getElementById('stage');if(!st)return;const d=DROP[c];
+  if(d){(d.all||[]).forEach(k=>st.querySelectorAll('[data-go="'+k+'"]').forEach(e=>{if(k==='p09-pair'){e.style.display='none';e.setAttribute('aria-hidden','true');e.removeAttribute('tabindex')}else if(!e.closest('article'))e.remove()}));
+    (d.svg||[]).forEach(k=>st.querySelectorAll('svg [data-go="'+k+'"]').forEach(e=>{if(e.style.display!=='none'){e.style.display='none';e.setAttribute('aria-hidden','true');e.removeAttribute('tabindex')}}))}
+  if(c==='music'){st.querySelectorAll('.p09-inhabitant[data-who="manoah-seated"]').forEach(g=>{if(g.dataset.p11tv)return;g.dataset.p11tv='1';g.style.cursor='pointer';g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label','Guitar performances');
+      const f=e=>{e.preventDefault();e.stopPropagation();const t=st.querySelector('svg [data-go="tv"]');if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true}))};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')f(e)})})}
+  if(c==='ring'){const a=st.querySelector('article');if(a&&!a.querySelector('.p11-prayer')){const b=document.createElement('button');b.type='button';b.className='p11-wsb p11-prayer';b.style.position='static';b.style.margin='5vh 0 0';b.textContent='Also made for her: The Prayer';
+      b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('music');let k=0;const iv=setInterval(()=>{const t=document.querySelector('#stage svg [data-go="p09-pair"]');if(t){clearInterval(iv);t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}else if(++k>20)clearInterval(iv)},200)});a.appendChild(b)}}}
+setInterval(dedupe,350);
 </script>
 <script>/* Counting how the house is used. Runs only on the published site. No cookies, nothing stored on the device, no session recording, no autocapture. */
 (()=>{const KEY='phc_yPcMphzkCTPj6pQfitNanqCCmKUwa8FnqjrVphLy8W9L',HOST='https://us.i.posthog.com';
@@ -6420,7 +6431,7 @@ const mode=()=>{try{return (typeof houseMode!=='undefined'&&houseMode)||'day'}ca
 const dev=()=>innerWidth<=700?'phone':innerWidth<=1100?'tablet':'desktop';
 function send(name,p,opt){n++;const props=Object.assign({seq:n,place:place||'',light:mode(),device:dev(),portrait:innerHeight>innerWidth,seconds_in:Math.round((Date.now()-t0)/1000)},p||{});Q.push([name,props]);if(Q.length>400)Q.shift();
   try{if(window.posthog&&posthog.capture)posthog.capture(name,props,opt)}catch(e){}}
-function where(){const ws=document.getElementById('ws');if(ws&&ws.classList.contains('on'))return ws.classList.contains('story')?'workshop: the guest house':'workshop';
+function where(){const ws=document.getElementById('ws');if(ws&&ws.classList.contains('on'))return ws.classList.contains('story')?'guest house':'guest house';
   const a=document.getElementById('p11-art');if(a&&a.offsetWidth>0)return 'art wall';const tv=document.querySelector('dialog.p11-tvr');if(tv&&tv.open)return 'television';return cur()||'entrance'}
 function tick(){const w=where();if(w!==place){const prev=place,held=Math.round((Date.now()-placeT)/1000);place=w;placeT=Date.now();const fresh=!rooms.includes(w);if(fresh)rooms.push(w);
     send('room entered',{room:w,from:prev||'',seconds_in_previous:prev?held:0,first_time:fresh,rooms_so_far:rooms.length});lastThing='room: '+w}
@@ -6515,22 +6526,22 @@ tick();setInterval(tick,400);
 </style>
 <script>/* The workshop: one illustrated room and one construction story, added beside the House without changing any existing room. */
 (()=>{const D=window.__WS;if(!D)return;const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const root=document.createElement('div');root.id='ws';root.setAttribute('role','dialog');root.setAttribute('aria-label','The workshop');
+const root=document.createElement('div');root.id='ws';root.setAttribute('role','dialog');root.setAttribute('aria-label','The guest house');
 const NB=Object.assign({cx:946,cy:452,rx:92,ry:34},D.notebook||{});
 const G=D.gh,fig=(k,alt,cls='')=>`<figure class="rise ${cls}"><img loading="lazy" src="${G[k]}" alt="${alt}"></figure>`;
-root.innerHTML=`<div class="ws-bar"><button class="ws-back" data-ws="back">← Out back</button><span class="ws-kick">The House / The workshop</span></div>
+root.innerHTML=`<div class="ws-bar"><button class="ws-back" data-ws="back">← Out back</button><span class="ws-kick">The House / The guest house</span></div>
 <div class="ws-room"><svg viewBox="0 0 1648 928" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A garage workshop: a long bench with cordless drills and an open notebook, a mitre saw, a table saw in the middle of the floor, a wet tile saw, a shop vacuum, and shelves of red tool boxes.">
  <image class="ws-plate" width="1648" height="928"/>
  <g class="ws-note" tabindex="0" role="button" aria-label="The notebook on the bench"><ellipse class="halo" cx="${NB.cx}" cy="${NB.cy}" rx="${NB.rx}" ry="${NB.ry}"/><rect x="${NB.cx-NB.rx*.8}" y="${NB.cy-NB.ry*.7}" width="${NB.rx*1.6}" height="${NB.ry*1.4}" fill="transparent"/></g>
 </svg></div>
 <div class="ws-story" tabindex="-1"><div class="col">
- <div class="ws-head"><p class="from rise">From the notebook on the bench</p><div class="ws-h1 rise" role="heading" aria-level="1">The guest house</div><p class="where rise">Florida. August 2024 to January 2025.</p></div>
+ <div class="ws-head"><p class="from rise">Out back</p><div class="ws-h1 rise" role="heading" aria-level="1">The guest house</div><p class="where rise">Florida. August 2024 to January 2025.</p></div>
  <div class="ws-sec"><div class="when">August 2024</div><div><p class="say rise">A small white building at the back of the yard.</p><div class="one">${fig('ext0','The guest house from outside, August 2024: white walls, a stepped roofline, a rough garden.')}</div>
   <p class="say rise" style="margin-top:9vh">Inside, taken back to the block walls and the roof framing.</p>${fig('gut4','Looking through bare stud framing to the far wall.','wide')}
   <p class="src rise">Photographs from an appraisal report dated August 2024, which records the building as “gutted to the exterior walls at the time of the inspection.”</p></div></div>
  <div class="ws-sec"><div class="when">January 2025</div><div><p class="say rise">A place to stay.</p><div class="pair">${fig('fin2','The finished kitchen.')}${fig('fin3','The bathroom: a stone-topped vanity and a brass-framed mirror.')}</div>
   <div style="margin-top:9vh">${fig('fin0','The guest house finished: white walls, a dark door, a stone step, planting on both sides of the path.','wide')}</div></div></div>
- <div class="ws-foot"><div class="when" style="position:static"></div><div><p class="rise">From the first photograph to the last, a little under five months.</p><button data-ws="bench">← Back to the bench</button></div></div>
+ <div class="ws-foot"><div class="when" style="position:static"></div><div><p class="rise">From the first photograph to the last, a little under five months.</p><button data-ws="back">← Back to the yard</button></div></div>
 </div></div>`;
 document.body.appendChild(root);
 const story=$('.ws-story',root),plate=$('.ws-plate',root);let io=null,last=null;
@@ -6539,22 +6550,22 @@ function sync(){const m=D.img[mode()]||D.img.day;if(plate.getAttribute('href')!=
 function open(){last=document.activeElement;sync();root.classList.add('on');root.classList.remove('story');document.documentElement.style.overflow='hidden';
   const r=$('.ws-room',root);if(r.scrollWidth>r.clientWidth)r.scrollLeft=(r.scrollWidth*NB.cx/1648)-r.clientWidth/2;root.style.setProperty('--nbx',(NB.cx/16.48)+'%');root.style.setProperty('--nby',(NB.cy/9.28)+'%');$('.ws-back',root).focus({preventScroll:true})}
 function close(){root.classList.remove('on','story');document.documentElement.style.overflow='';if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
-function toStory(){root.classList.add('story');story.scrollTop=0;$('.ws-back',root).textContent='← Back to the bench';$('.ws-back',root).dataset.ws='bench';
+function toStory(){root.classList.add('story');story.scrollTop=0;$('.ws-back',root).textContent='← Back to the yard';$('.ws-back',root).dataset.ws='back';
   if(!io&&'IntersectionObserver' in window){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:story,rootMargin:'0px 0px -8% 0px'});$$('.rise',story).forEach(n=>io.observe(n))}else if(!io)$$('.rise',story).forEach(n=>n.classList.add('in'));
   setTimeout(()=>story.focus({preventScroll:true}),500)}
 function toBench(){root.classList.remove('story');$('.ws-back',root).textContent='← Out back';$('.ws-back',root).dataset.ws='back'}
 root.addEventListener('click',e=>{const b=e.target.closest('[data-ws]');if(b){b.dataset.ws==='back'?close():toBench();return}if(e.target.closest('.ws-note'))toStory()});
 root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.ws-note')){e.preventDefault();toStory()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('on')){e.stopPropagation();root.classList.contains('story')?toBench():close()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('on')){e.stopPropagation();close()}},true);
 document.addEventListener('change',()=>setTimeout(sync,80),true);
 /* the way in: a door from the backyard, where the retired garage used to be reached */
 function dress(){const st=document.getElementById('stage');if(!st||typeof current==='undefined'||current!=='backyard')return;const art=$('.roomart',st);if(!art||$('.ws-door',art))return;
-  try{const NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'g');t.innerHTML=hotspot(1586,520,'The workshop','ws-open',true);const h=t.firstElementChild;h.classList.add('ws-door','r113-target');art.appendChild(h)}catch(e){}
-  const q=$('.quick',st);if(q&&!$('[data-go="ws-open"]',q)){const b=document.createElement('button');b.dataset.go='ws-open';b.textContent='The workshop';q.append(b)}}
+  try{const NS='http://www.w3.org/2000/svg',t=document.createElementNS(NS,'g');t.innerHTML=hotspot(1586,520,'The guest house','ws-open',true);const h=t.firstElementChild;h.classList.add('ws-door','r113-target');art.appendChild(h)}catch(e){}
+  const q=$('.quick',st);if(q&&!$('[data-go="ws-open"]',q)){const b=document.createElement('button');b.dataset.go='ws-open';b.textContent='The guest house';q.append(b)}}
 const stg=document.getElementById('stage');if(stg){new MutationObserver(dress).observe(stg,{childList:true,subtree:true});dress();
-  stg.addEventListener('click',e=>{const g=e.target.closest('[data-go="ws-open"]');if(g){e.preventDefault();e.stopPropagation();open()}},true);
-  stg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-go="ws-open"]')){e.preventDefault();e.stopPropagation();open()}},true)}
-window.houseWorkshop={open,close,toStory,toBench};
+  stg.addEventListener('click',e=>{const g=e.target.closest('[data-go="ws-open"]');if(g){;e.preventDefault();e.stopPropagation();open();toStory()}},true);
+  stg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-go="ws-open"]')){;e.preventDefault();e.stopPropagation();open();toStory()}},true)}
+window.houseWorkshop={open:()=>{open();toStory()},close,toStory,toBench};
 })();
 </script>
 <!-- WORKSHOP END -->
