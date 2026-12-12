@@ -6272,7 +6272,7 @@ function people(){if((typeof current!=='undefined'?current:'')!=='home'||!D.inh)
 <image href="${U+D.inh.d}" x="${dx}" y="${dy-dh}" width="${dw}" height="${dh}" style="filter:${G}"/>`;
   g.innerHTML=h;env.appendChild(g);
   const old=env.querySelector('.dakota-sprite');if(old)old.style.display='none';
-  const dog=s.querySelector('g.hotspot[data-go=dog]');if(dog)dog.setAttribute('transform','translate(-150 62)');if(dog)dog.style.display=mode==='evening'?'none':'';
+  const dog=s.querySelector('g.hotspot[data-go=dog]');if(dog){dog.removeAttribute('transform');try{const c=dog.querySelector('.hot-core')||dog;const bb=c.getBBox();const tx=dx+dw*.6-(bb.x+bb.width/2),ty=dy-dh*.62-(bb.y+bb.height/2);dog.setAttribute('transform','translate('+tx.toFixed(1)+' '+ty.toFixed(1)+')')}catch(e){}}if(dog)dog.style.display=mode==='evening'?'none':'';
   const on=env.querySelector('.scene-pet.onyx'),oh=s.querySelector('g.hotspot[data-go=onyx]');[on,oh].forEach(n=>{if(n){n.style.display='';n.setAttribute('transform',here?'translate(34 0)':'')}})}
 function shelf(){const d=document.querySelector('dialog.r115-artifact');if(!d||!D.shelf)return;const t=d.querySelector('#r115-title');if(!t||t.textContent.trim()!=='The rank display')return;d.classList.add('p11-shelf');
   t.textContent='Medals, coins and patches';const body=d.querySelector('.r115-artifact-body');if(!body)return;
