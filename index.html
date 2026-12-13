@@ -6974,10 +6974,14 @@ addEventListener('pointerdown',e=>{pt={x:e.clientX,y:e.clientY,t:Date.now()}},tr
 
 /* --- the room carries you into what you touched --- */
 function launch(x,y){const room=roomEl();if(!room)return null;const art=room.querySelector('svg.roomart')||room.querySelector('svg');if(!art)return null;const r=art.getBoundingClientRect();if(!r.width||!r.height)return null;
-  const g=art.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));g.querySelectorAll('video,audio,foreignObject').forEach(n=>n.remove());
+  const g=art.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   g.classList.add('fl-ghost');const s=g.style;['left','top','width','height'].forEach(k=>s.setProperty(k,(k==='left'?r.left:k==='top'?r.top:k==='width'?r.width:r.height)+'px','important'));s.setProperty('max-width','none','important');s.setProperty('max-height','none','important');
   const ox=Math.max(0,Math.min(r.width,(x??r.left+r.width/2)-r.left)),oy=Math.max(0,Math.min(r.height,(y??r.top+r.height/2)-r.top));s.transformOrigin=ox+'px '+oy+'px';
-  document.body.appendChild(g);return g}
+  document.body.appendChild(g);
+  /* things that depend on the room around them (the TV being off, lamps, who is where) keep the look they had */
+  try{const L=[...art.querySelectorAll('[class]')],C=[...g.querySelectorAll('[class]')];if(L.length===C.length)for(let i=0;i<L.length;i++){const a=getComputedStyle(L[i]),b=getComputedStyle(C[i]);if(a.opacity!==b.opacity)C[i].style.setProperty('opacity',a.opacity,'important');if(a.display!==b.display)C[i].style.setProperty('display',a.display,'important');if(a.visibility!==b.visibility)C[i].style.setProperty('visibility',a.visibility,'important')}}catch(_){}
+  g.querySelectorAll('video,audio,foreignObject').forEach(n=>n.remove());
+  return g}
 function fly(g){if(!g)return;flying=Date.now();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!reduce.matches)g.style.transform='scale(1.85)';g.classList.add('go')}));setTimeout(()=>g.remove(),950)}
 function arrive(kind){const s=st();if(!s)return;s.classList.remove('fl-arrive','fl-return');void s.offsetWidth;s.classList.add(kind);clearTimeout(arrive.t);arrive.t=setTimeout(()=>s.classList.remove(kind),1100)}
 window.flArrive=arrive;
