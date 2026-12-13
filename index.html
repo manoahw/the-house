@@ -6954,10 +6954,12 @@ body.fl-on #stage section.room .scene-caption h1{font-family:Newsreader,Georgia,
 #ws .ws-story .ws-foot{display:block!important}
 #ws .ws-story .ws-foot>div:last-child{display:block!important;width:100%!important}
 
-.fl-home{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 Inter,system-ui,sans-serif!important;color:#d8c8a8!important;text-decoration:none!important;border:0!important;padding:8px 0 12px;margin:0;letter-spacing:.01em}
+.fl-home{pointer-events:auto!important;position:relative;z-index:6;display:inline-flex;align-items:center;gap:7px;font:500 13px/1 Inter,system-ui,sans-serif!important;color:#d8c8a8!important;text-decoration:none!important;border:0!important;padding:8px 0 12px;margin:0;letter-spacing:.01em}
 .fl-home::before{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:2px}
 .fl-home:hover{color:#f6eedd!important}
 .fl-home:focus-visible{outline:2px solid #d9b56a;outline-offset:3px}
+
+body.fl-on #stage section.room .scene-caption{z-index:5}
 </style>
 <script>/* rev 63: one way of moving, one way of reading, one card, one menu */
 (()=>{
