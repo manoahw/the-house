@@ -6953,6 +6953,11 @@ body.fl-on #stage section.room .scene-caption h1{font-family:Newsreader,Georgia,
 #ws .ws-story .ws-foot>.when{display:none!important}
 #ws .ws-story .ws-foot{display:block!important}
 #ws .ws-story .ws-foot>div:last-child{display:block!important;width:100%!important}
+
+.fl-home{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 Inter,system-ui,sans-serif!important;color:#d8c8a8!important;text-decoration:none!important;border:0!important;padding:8px 0 12px;margin:0;letter-spacing:.01em}
+.fl-home::before{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:2px}
+.fl-home:hover{color:#f6eedd!important}
+.fl-home:focus-visible{outline:2px solid #d9b56a;outline-offset:3px}
 </style>
 <script>/* rev 63: one way of moving, one way of reading, one card, one menu */
 (()=>{
@@ -7041,6 +7046,9 @@ setInterval(()=>{const pr=document.querySelector('#stage .r143-prose');if(!pr||p
 
 /* every story becomes a page: wrap the story's contents in one sheet of paper */
 setInterval(()=>{const a=document.querySelector('#stage>article.detail.p11-story:not(.r143-reader):not(.r10-listening)');if(!a)return;let pg=a.querySelector(':scope>.fl-page');if(!pg){pg=document.createElement('div');pg.className='fl-page';a.appendChild(pg);a.classList.add('fl-paper')}[...a.childNodes].forEach(n=>{if(n===pg)return;if(n.nodeType===1&&n.classList.contains('p11-bg'))return;if(n.nodeType===3&&!n.nodeValue.trim())return;pg.appendChild(n)})},120);
+
+/* every room has a way back to the living room */
+setInterval(()=>{const c=typeof current!=='undefined'?current:'';if(c==='home')return;const cap=document.querySelector('#stage>section.room .scene-caption');if(!cap||cap.querySelector('.fl-home'))return;const a=document.createElement('a');a.href='#home';a.className='fl-home';a.textContent='Living room';a.addEventListener('click',e=>{e.preventDefault();go('home');scrollTo(0,0)});cap.prepend(a)},250);
 </script>
 <!-- FLOW END -->
 <div id="split-file-note" hidden style="position:fixed;z-index:99999;left:0;right:0;top:0;padding:14px 18px;background:#3a1d12;color:#fbe9cf;font:15px/1.4 system-ui,sans-serif;text-align:center">This copy of the House has to be started, not opened. Close this tab and run <b>START-HOUSE.cmd</b> in the same folder. Opened this way, the attic and some media will not load.</div><script>if(location.protocol==='file:')document.getElementById('split-file-note').hidden=false</script></body></html>
