@@ -6502,7 +6502,7 @@ setInterval(monitors,350);
 ['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#stage [data-go="monitor-intelligence"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();go('giveitasec')},true));
 
 /* rev 58: Mandie on the sofa opens her own card, with the door to her site. Her bio goes here when she writes it. */
-function mandieCard(){let d=document.querySelector('dialog.p11-mandie');if(!d){d=document.createElement('dialog');d.className='p11-mandie';d.setAttribute('aria-label','Mandie');
+function mandieCard(){let d=document.querySelector('dialog.p11-mcard');if(!d){d=document.createElement('dialog');d.className='p11-mandie p11-mcard';d.setAttribute('aria-label','Mandie');
   d.innerHTML='<button type="button" class="p11-mclose" aria-label="Close">Close</button><h2>Mandie</h2><p>Mandie does hair.</p><a href="https://mandiedoeshair.com" target="_blank" rel="noopener">Visit mandiedoeshair.com</a>';
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.p11-mclose'))d.close()});document.body.appendChild(d)}if(!d.open)d.showModal()}
 function mandieSpot(){if((typeof current!=='undefined'?current:'')!=='home')return;const g=document.querySelector('#stage #p11-inh');const here=(typeof houseMode!=='undefined'?houseMode:'day')!=='night';
