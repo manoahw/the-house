@@ -6546,7 +6546,7 @@ function petCard(k){const p=PETS[k];if(!p)return;let d=document.querySelector('d
 
 /* rev 68: the mixer opens Mandie's jadeite shelf */
 function jadeCard(){const D=window.__P11||{};if(!D.jade)return;let d=document.querySelector('dialog.p11-jade');if(!d){d=document.createElement('dialog');d.className='p11-mandie p11-jade';d.setAttribute('aria-label','The jadeite shelf');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.p11-mclose'))d.close()});
-  d.innerHTML='<button type="button" class="p11-mclose" aria-label="Close">Close</button><img alt="Two wooden shelves of green jadeite dishes, bowls, mugs and shakers above a jade stand mixer" src="'+D.jade+'"><div><h2>The jadeite shelf</h2><p>Mandie collects 1950s jadeite. This is two shelves of it, and nowhere near all of it.</p></div>';document.body.appendChild(d)}
+  d.innerHTML='<button type="button" class="p11-mclose" aria-label="Close">Close</button><img alt="Two wooden shelves of green jadeite dishes, bowls, mugs and shakers above a jade stand mixer" src="'+D.jade+'"><div><h2>The jadeite shelf</h2><p>Mandie collects 1950s jadeite. This is two shelves of it, and nowhere near all of it.</p><p>I built the shelves from antique barn wood, with the support hidden inside them so nothing shows underneath.</p></div>';document.body.appendChild(d)}
   if(!d.open)d.showModal()}
 ['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#stage [data-go="c04-mixer"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();setTimeout(jadeCard,60)},true));
 
