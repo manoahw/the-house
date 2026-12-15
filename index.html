@@ -6571,6 +6571,7 @@ const mode=()=>{try{return (typeof houseMode!=='undefined'&&houseMode)||'day'}ca
 const dev=()=>innerWidth<=700?'phone':innerWidth<=1100?'tablet':'desktop';
 function send(name,p,opt){n++;const props=Object.assign({seq:n,place:place||'',light:mode(),device:dev(),portrait:innerHeight>innerWidth,seconds_in:Math.round((Date.now()-t0)/1000)},p||{});Q.push([name,props]);if(Q.length>400)Q.shift();
   try{if(window.posthog&&posthog.capture)posthog.capture(name,props,opt)}catch(e){}}
+window.__p11send=send;
 function where(){const ws=document.getElementById('ws');if(ws&&ws.classList.contains('on'))return ws.classList.contains('story')?'guest house':'guest house';
   const a=document.getElementById('p11-art');if(a&&a.offsetWidth>0)return 'art wall';const tv=document.querySelector('dialog.p11-tvr');if(tv&&tv.open)return 'television';return cur()||'entrance'}
 function tick(){const w=where();if(w!==place){const prev=place,held=Math.round((Date.now()-placeT)/1000);place=w;placeT=Date.now();const fresh=!rooms.includes(w);if(fresh)rooms.push(w);
@@ -6980,6 +6981,21 @@ body.fl-on #stage section.room .scene-caption{z-index:5}
 
 #stage>article.fl-paper .fl-page a.textlink,#stage>article.fl-paper .fl-page .reading a:not(.back){color:#2b2420!important;border-bottom:1px solid rgba(43,36,32,.45)!important;text-decoration:none!important;opacity:1!important}#stage>article.fl-paper .fl-page a.textlink:hover{border-bottom-color:#2b2420!important}
 body.r113-touch .roomart .hotspot .r113-plus{transform:none!important}
+/* rev 71: phone intro */
+.scene-caption .fl-who{display:none}
+.fl-doors{display:none}
+@media (max-width:700px){
+  #stage .scene-caption .p11-what{display:none}
+  #stage .scene-caption .fl-who{display:block;font:400 16px/1.5 Newsreader,Georgia,serif;color:#e8dcc6;max-width:34ch;margin:.55em 0 0}
+  #stage .fl-doors{display:flex;justify-content:center;align-items:baseline;gap:.7em;padding:16px 12px 6px;font:italic 400 18px/1.3 Newsreader,Georgia,serif}
+  #stage .fl-doors a{color:#e7d5b3;text-decoration:none;border-bottom:1px solid rgba(231,213,179,.35);padding:6px 0}
+  #stage .fl-doors span{color:#8c7a62}
+  .fl-tour{position:absolute;left:0;top:0;height:100%;pointer-events:none;z-index:7;transition:opacity .5s}
+  .fl-tour.gone{opacity:0}
+  .fl-tag{position:absolute;transform:translateX(-50%) translateY(6px);white-space:nowrap;font:italic 400 15px/1 Newsreader,Georgia,serif;color:#f6ecd8;background:rgba(20,14,10,.78);padding:8px 12px;border-radius:2px;opacity:0;transition:opacity .35s,transform .35s;max-width:78vw;white-space:normal;text-align:center}
+  .fl-tag.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  body:has(.fl-tour) .fl-swipe{display:none}
+}
 </style>
 <script>/* rev 63: one way of moving, one way of reading, one card, one menu */
 (()=>{
@@ -7080,6 +7096,35 @@ setInterval(()=>{const c=typeof current!=='undefined'?current:'';if(c==='home')r
 (function(){const K=.62;function fix(p){const d=p.getAttribute('d')||'';if(p.dataset.fixd===d)return;const n=(d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi)||[]).map(Number);if(n.length<5)return;const xa=n[0],y=n[1];let x,ya;const i2=d.search(/M/g,1);const m2=d.slice(1).indexOf('M');if(m2<0)return;const rest=(d.slice(m2+1).match(/-?\d*\.?\d+(?:e-?\d+)?/gi)||[]).map(Number);x=rest[0];ya=rest[1];const a=(x-xa)*K;if(!(a>0))return;const nd=`M${x-a} ${y}H${x+a}M${x} ${y-a}V${y+a}`;p.dataset.fixd=nd;p.setAttribute('d',nd)}
 function run(){if(!document.body.classList.contains('r113-touch'))return;document.querySelectorAll('#stage .r113-plus[d]').forEach(fix)}
 new MutationObserver(run).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['d','class']});setInterval(run,600)})();
+
+/* rev 71: phones get a who-line, a one-time walk across the living room, and three plain doors */
+(function(){
+const PH=()=>innerWidth<=700;const here=()=>(typeof current!=='undefined'?current:'');
+function who(){if(here()!=='home')return;const cap=document.querySelector('#stage .scene-caption');if(!cap||cap.querySelector('.fl-who'))return;
+  const p=document.createElement('p');p.className='fl-who';p.textContent='I’m Manoah. Over twenty years in intelligence and analytics, and I build things: software, guitars, houses, a book. This is where it all lives.';cap.appendChild(p)}
+function doors(){if(here()!=='home')return;const sc=document.querySelector('#stage section.room .c04-scene');if(!sc||sc.parentElement.querySelector('.fl-doors'))return;
+  const n=document.createElement('nav');n.className='fl-doors';n.setAttribute('aria-label','Straight to');
+  [['The work','study'],['The music','music'],['The book','book']].forEach(([t,r],i)=>{if(i){const s=document.createElement('span');s.textContent='·';s.setAttribute('aria-hidden','true');n.appendChild(s)}const a=document.createElement('a');a.href='#'+r;a.textContent=t;a.addEventListener('click',e=>{e.preventDefault();go(r)});n.appendChild(a)});
+  sc.insertAdjacentElement('afterend',n)}
+let toured=false;try{toured=localStorage.getItem('fltour')==='1'}catch(e){}
+const S=(n,p)=>{try{window.__p11send&&window.__p11send(n,p)}catch(e){}};function tour(){if(toured||!PH()||here()!=='home')return;const sc=document.querySelector('#stage section.room .c04-scene');if(!sc||!sc.dataset.fl)return;const svg=sc.querySelector('svg.roomart');const max=sc.scrollWidth-sc.clientWidth;if(!svg||max<=0)return;
+  if((typeof houseMode==='undefined'||houseMode!=='night')&&!svg.querySelector('.p11-mhit')&&!(sc.dataset.tw=(+sc.dataset.tw||0)+1,+sc.dataset.tw>8))return;toured=true;try{localStorage.setItem('fltour','1')}catch(e){}
+  const at=sel=>{const e=svg.querySelector(sel);if(!e)return null;const r=(e.querySelector('.r113-mark,circle')||e).getBoundingClientRect();const s=sc.getBoundingClientRect();return {x:r.left+r.width/2-s.left+sc.scrollLeft,y:r.top+r.height/2-s.top}};
+  const m=svg.querySelector('.p11-mhit');let mp=null;if(m){const r=m.getBoundingClientRect(),s=sc.getBoundingClientRect();mp={x:r.left+r.width/2-s.left+sc.scrollLeft,y:r.top+r.height*.3-s.top}}
+  const stops=[[at('[data-go="tv"]'),'I play guitar. Watch.'],[at('[data-go="record"]'),'My recordings.'],[mp,'Mandie.'],[at('[data-go="study"]'),'The study. The work, the Army, the book.']].filter(s=>s[0]);
+  const layer=document.createElement('div');layer.className='fl-tour';layer.style.width=sc.scrollWidth+'px';sc.style.position='relative';sc.appendChild(layer);
+  const tags=stops.map(([p,t])=>{const d=document.createElement('div');d.className='fl-tag';d.textContent=t;d.style.left=Math.min(sc.scrollWidth-96,Math.max(96,p.x))+'px';d.style.top=Math.max(14,p.y-58)+'px';layer.appendChild(d);return {d,x:p.x}});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const T=reduce?0:3800;const end=max;let stop=false,t0=null;
+  const cancel=(how)=>{if(stop)return;stop=true;S(how==='end'?'tour finished':'tour stopped',{at_percent:Math.round(100*sc.scrollLeft/Math.max(1,end))});layer.classList.add('gone');setTimeout(()=>layer.remove(),600)};
+  ['touchstart','pointerdown','wheel'].forEach(ev=>sc.addEventListener(ev,()=>cancel('touch'),{once:true,passive:true}));S('tour started',{stops:stops.length});
+  if(reduce){sc.scrollLeft=end;tags.forEach(t=>t.d.classList.add('on'));setTimeout(()=>cancel('end'),3000);return}
+  sc.scrollLeft=0;const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  function step(ts){if(stop)return;if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/T);sc.scrollLeft=end*ease(k);const c=sc.scrollLeft+sc.clientWidth/2;
+    tags.forEach((t,i)=>{const hw=t.d.offsetWidth/2+10;t.d.style.left=Math.min(sc.scrollLeft+sc.clientWidth-hw,Math.max(sc.scrollLeft+hw,t.x))+'px';const last=i===tags.length-1;const near=Math.abs(t.x-c)<sc.clientWidth*.42;t.d.classList.toggle('on',near||(last&&k>.8))});
+    if(k<1)requestAnimationFrame(step);else setTimeout(()=>cancel('end'),1400)}
+  setTimeout(()=>requestAnimationFrame(step),700)}
+setInterval(()=>{who();doors();tour()},350);
+})();
 </script>
 <!-- FLOW END -->
 <div id="split-file-note" hidden style="position:fixed;z-index:99999;left:0;right:0;top:0;padding:14px 18px;background:#3a1d12;color:#fbe9cf;font:15px/1.4 system-ui,sans-serif;text-align:center">This copy of the House has to be started, not opened. Close this tab and run <b>START-HOUSE.cmd</b> in the same folder. Opened this way, the attic and some media will not load.</div><script>if(location.protocol==='file:')document.getElementById('split-file-note').hidden=false</script></body></html>
