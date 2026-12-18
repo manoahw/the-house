@@ -6567,14 +6567,14 @@ function twinMoons(){const D=window.__P11||{};if((typeof current!=='undefined'?c
   g.insertAdjacentHTML('afterend',`<h2 class="p11-tm">In brass first</h2><p>Manoah learned on brass because silver cost too much to practice on. Brass fights back. It is stiffer to saw, file and push over a stone, and silver solder leaves a pale seam that has to be hidden. He stayed with it anyway, for the almost-gold color.</p><div class="r121-gallery p11-tm-g">${F.map(fig).join('')}</div>`)}
 setInterval(twinMoons,400);
 </script>
-<script>/* Counting how the house is used. Runs only on the published site. No cookies, nothing stored on the device, no session recording, no autocapture. */
+<script>/* Counting how the house is used. Runs only on the published site. No cookies, nothing stored on the device (PostHog cookieless mode: visitors are counted by a daily anonymous hash on PostHog's servers), no session recording, no autocapture. */
 (()=>{const KEY='phc_yPcMphzkCTPj6pQfitNanqCCmKUwa8FnqjrVphLy8W9L',HOST='https://us.i.posthog.com';
 const hn=location.hostname,live=/(^|\.)manoahwilliams\.com$/.test(hn)||/\.github\.io$/.test(hn),dbg=!!window.__P11_TRACK_TEST;
 const Q=[];window.__p11events=Q;
 if((!live&&!dbg)||navigator.webdriver&&!dbg)return;
 if(!dbg&&(navigator.doNotTrack==='1'||window.doNotTrack==='1'))return;
 if(!dbg){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=new URL("ph.js",location.href).href,(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture register register_once unregister opt_out_capturing opt_in_capturing identify reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
- posthog.init(KEY,{api_host:HOST,persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:true,disable_session_recording:true,disable_surveys:true,capture_performance:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,advanced_disable_flags:true,advanced_disable_decide:true,person_profiles:'identified_only',respect_dnt:true})}
+ posthog.init(KEY,{api_host:HOST,cookieless_mode:'always',autocapture:false,capture_pageview:false,capture_pageleave:true,disable_session_recording:true,disable_surveys:true,capture_performance:false,capture_heatmaps:false,capture_dead_clicks:false,capture_exceptions:false,advanced_disable_flags:true,advanced_disable_decide:true,person_profiles:'never',respect_dnt:true})}
 const t0=Date.now();let n=0,objs=0,firstObj=null,lastThing=null,rooms=[],place=null,placeT=t0,light=null,left=false;
 const cur=()=>{try{return typeof current!=='undefined'?current:''}catch(e){return ''}};
 const mode=()=>{try{return (typeof houseMode!=='undefined'&&houseMode)||'day'}catch(e){return 'day'}};
