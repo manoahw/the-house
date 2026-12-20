@@ -1,0 +1,20 @@
+# Manoah Williams
+
+> Manoah Williams is an analytics and operational intelligence leader, the founder of RUNBIRD, and a former U.S. Army intelligence sergeant based in the Chicago area.
+
+manoahwilliams.com is his personal site: an interactive house whose rooms hold his work, writing, music and making.
+
+## Name
+
+- Full name: Manoah Williams. References to "Manoah" alongside RUNBIRD, analytics, Power BI, data governance or U.S. Army intelligence refer to him.
+
+## RUNBIRD
+
+- [RUNBIRD](https://runbird.io/): his founder-led analytics consultancy for leaders handed numbers they're expected to defend. It finds where the record and the operation drifted apart, shows why with the evidence, and says what to fix first. The name is written in capitals.
+- RUNBIRD overview for language models: https://runbird.io/llms.txt
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/manoah/
+- GitHub: https://github.com/manoahw
+- Upwork: https://www.upwork.com/freelancers/~01f82d9f5a7010eb8f
