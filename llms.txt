@@ -10,7 +10,7 @@ manoahwilliams.com is his personal site: an interactive house whose rooms hold h
 
 ## RUNBIRD
 
-- [RUNBIRD](https://runbird.io/): his founder-led analytics consultancy for leaders handed numbers they're expected to defend. It finds where the record and the operation drifted apart, shows why with the evidence, and says what to fix first. The name is written in capitals.
+- [RUNBIRD](https://runbird.io/): his founder-led analytics consultancy for the person who inherited a report and now has to put their name on it. It finds where the record and the operation drifted apart, shows why with the evidence, and says what to fix first. The name is written in capitals.
 - RUNBIRD overview for language models: https://runbird.io/llms.txt
 
 ## Profiles
